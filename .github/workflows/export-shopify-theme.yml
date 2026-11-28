@@ -1,0 +1,49 @@
+name: Export Shopify Theme
+
+on:
+  push:
+    branches:
+      - horizon-brand-refresh
+
+permissions:
+  contents: read
+
+jobs:
+  export-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out theme
+        uses: actions/checkout@v4
+
+      - name: Validate Shopify theme structure
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f layout/theme.liquid
+          test -f config/settings_schema.json
+          test -d sections
+          test -d snippets
+          test -d templates
+          echo "Theme structure looks valid."
+
+      - name: Build clean Shopify upload ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf theme-export
+          mkdir -p theme-export
+          for dir in assets blocks config layout locales sections snippets templates; do
+            if [ -d "$dir" ]; then
+              cp -R "$dir" theme-export/
+            fi
+          done
+          cd theme-export
+          zip -r ../busybee-horizon-brand-refresh-shopify-theme.zip .             -x "*.DS_Store" "__MACOSX/*"
+
+      - name: Upload theme ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: busybee-horizon-brand-refresh-shopify-theme
+          path: busybee-horizon-brand-refresh-shopify-theme.zip
+          if-no-files-found: error
+          retention-days: 30
