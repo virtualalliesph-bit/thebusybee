@@ -281,7 +281,7 @@
       },
       "name": "Whipped Sugar Scrub",
       "settings": {
-        "collection": "collection-i-whipped-sugar-scrub",
+        "collection": "whipped-sugar-scrub",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 7,
@@ -308,6 +308,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/7be04964-0b2b-4ace-9b53-df69b7f56ea6.png",
             "link": "shopify://collections/whipped-sugar-scrub",
             "video_loop": true,
             "video_autoplay": false,
@@ -424,6 +425,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/d6ca2b00-f574-4948-a4ad-438c6974552b.png",
             "link": "shopify://collections/whipped-sugar-scrub",
             "video_loop": true,
             "video_autoplay": false,
