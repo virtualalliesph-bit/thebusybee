@@ -1,11 +1,34 @@
 <section
   class="busybee-about"
   style="
-    --about-cream: {{ section.settings.cream_background }};
-    --about-white: {{ section.settings.white_background }};
-    --about-tan: {{ section.settings.tan_background }};
-    --about-brown: {{ section.settings.brand_brown }};
-    --about-text: {{ section.settings.text_color }};
+    --about-media-bg: {{ section.settings.media_background }};
+    --about-hero-bg: {{ section.settings.hero_background }};
+    --about-hero-eyebrow: {{ section.settings.hero_eyebrow_color }};
+    --about-hero-heading: {{ section.settings.hero_heading_color }};
+    --about-hero-text: {{ section.settings.hero_text_color }};
+    --about-hero-button-bg: {{ section.settings.hero_button_background }};
+    --about-hero-button-text: {{ section.settings.hero_button_text_color }};
+    --about-hero-button-border: {{ section.settings.hero_button_border_color }};
+    --about-story-bg: {{ section.settings.story_background }};
+    --about-story-eyebrow: {{ section.settings.story_eyebrow_color }};
+    --about-story-heading: {{ section.settings.story_heading_color }};
+    --about-story-text: {{ section.settings.story_text_color }};
+    --about-values-bg: {{ section.settings.values_background }};
+    --about-values-heading: {{ section.settings.values_heading_color }};
+    --about-card-bg: {{ section.settings.value_card_background }};
+    --about-card-heading: {{ section.settings.value_card_heading_color }};
+    --about-card-text: {{ section.settings.value_card_text_color }};
+    --about-card-number: {{ section.settings.value_card_number_color }};
+    --about-manifesto-bg: {{ section.settings.manifesto_background }};
+    --about-manifesto-eyebrow: {{ section.settings.manifesto_eyebrow_color }};
+    --about-manifesto-heading: {{ section.settings.manifesto_heading_color }};
+    --about-manifesto-text: {{ section.settings.manifesto_text_color }};
+    --about-closing-bg: {{ section.settings.closing_background }};
+    --about-closing-heading: {{ section.settings.closing_heading_color }};
+    --about-closing-text: {{ section.settings.closing_text_color }};
+    --about-closing-button-bg: {{ section.settings.closing_button_background }};
+    --about-closing-button-text: {{ section.settings.closing_button_text_color }};
+    --about-closing-button-border: {{ section.settings.closing_button_border_color }};
   "
 >
   <div class="busybee-about__hero">
@@ -21,7 +44,7 @@
           <div class="busybee-about__rte busybee-about__lead">{{ section.settings.intro }}</div>
         {% endif %}
         {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
-          <a class="button busybee-about__button" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
+          <a class="button busybee-about__button busybee-about__button--hero" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
         {% endif %}
       </div>
 
@@ -107,17 +130,15 @@
         <div class="busybee-about__rte">{{ section.settings.closing_text }}</div>
       {% endif %}
       {% if section.settings.closing_button_label != blank and section.settings.closing_button_link != blank %}
-        <a class="button busybee-about__button" href="{{ section.settings.closing_button_link }}">{{ section.settings.closing_button_label | escape }}</a>
+        <div class="busybee-about__cta-button-wrap busybee-about__cta-button-wrap--{{ section.settings.closing_button_alignment }}">
+          <a class="button busybee-about__button busybee-about__button--closing" href="{{ section.settings.closing_button_link }}">{{ section.settings.closing_button_label | escape }}</a>
+        </div>
       {% endif %}
     </div>
   </div>
 </section>
 
 {% stylesheet %}
-  .busybee-about {
-    color: var(--about-text);
-  }
-
   .busybee-about__wrap {
     width: min(1180px, calc(100% - 40px));
     margin: 0 auto;
@@ -130,8 +151,17 @@
   }
 
   .busybee-about__hero {
-    background: var(--about-cream);
+    background: var(--about-hero-bg);
+    color: var(--about-hero-text);
     padding: clamp(56px, 8vw, 104px) 0;
+  }
+
+  .busybee-about__hero .busybee-about__eyebrow {
+    color: var(--about-hero-eyebrow);
+  }
+
+  .busybee-about__hero h1 {
+    color: var(--about-hero-heading);
   }
 
   .busybee-about__hero-grid,
@@ -144,7 +174,6 @@
 
   .busybee-about__eyebrow {
     margin: 0 0 14px;
-    color: var(--about-brown);
     font-family: var(--font-body--family);
     font-size: 0.8rem;
     font-weight: 600;
@@ -156,7 +185,6 @@
   .busybee-about h2,
   .busybee-about h3 {
     font-family: var(--font-heading--family);
-    color: var(--about-brown);
   }
 
   .busybee-about h1 {
@@ -198,7 +226,7 @@
     overflow: hidden;
     border-radius: 24px;
     min-height: 420px;
-    background: var(--about-white);
+    background: var(--about-media-bg);
   }
 
   .busybee-about__media img,
@@ -221,14 +249,32 @@
 
   .busybee-about__button {
     margin-top: 26px;
-    background: var(--about-brown);
-    color: #fff;
-    border-color: var(--about-brown);
+  }
+
+  .busybee-about__button--hero {
+    background: var(--about-hero-button-bg);
+    color: var(--about-hero-button-text);
+    border-color: var(--about-hero-button-border);
+  }
+
+  .busybee-about__button--closing {
+    background: var(--about-closing-button-bg);
+    color: var(--about-closing-button-text);
+    border-color: var(--about-closing-button-border);
   }
 
   .busybee-about__story {
-    background: var(--about-white);
+    background: var(--about-story-bg);
+    color: var(--about-story-text);
     padding: clamp(68px, 9vw, 112px) 0;
+  }
+
+  .busybee-about__story .busybee-about__eyebrow {
+    color: var(--about-story-eyebrow);
+  }
+
+  .busybee-about__story h2 {
+    color: var(--about-story-heading);
   }
 
   .busybee-about__story-copy {
@@ -236,11 +282,12 @@
   }
 
   .busybee-about__values {
-    background: var(--about-tan);
+    background: var(--about-values-bg);
     padding: clamp(64px, 8vw, 96px) 0;
   }
 
   .busybee-about__center-heading {
+    color: var(--about-values-heading);
     text-align: center;
     max-width: 700px;
     margin-inline: auto !important;
@@ -254,23 +301,37 @@
   }
 
   .busybee-about__value-card {
-    background: var(--about-white);
+    background: var(--about-card-bg);
+    color: var(--about-card-text);
     border-radius: 18px;
     padding: 30px;
     min-height: 240px;
   }
 
+  .busybee-about__value-card h3 {
+    color: var(--about-card-heading);
+  }
+
   .busybee-about__number {
     display: inline-block;
     margin-bottom: 28px;
-    color: var(--about-brown);
+    color: var(--about-card-number);
     font-size: 0.8rem;
     letter-spacing: 0.12em;
   }
 
   .busybee-about__manifesto {
-    background: var(--about-white);
+    background: var(--about-manifesto-bg);
+    color: var(--about-manifesto-text);
     padding: clamp(72px, 10vw, 120px) 0;
+  }
+
+  .busybee-about__manifesto .busybee-about__eyebrow {
+    color: var(--about-manifesto-eyebrow);
+  }
+
+  .busybee-about__manifesto h2 {
+    color: var(--about-manifesto-heading);
   }
 
   .busybee-about__manifesto-copy {
@@ -279,8 +340,30 @@
   }
 
   .busybee-about__cta {
-    background: var(--about-cream);
+    background: var(--about-closing-bg);
+    color: var(--about-closing-text);
     padding: clamp(64px, 8vw, 96px) 0;
+  }
+
+  .busybee-about__cta h2 {
+    color: var(--about-closing-heading);
+  }
+
+  .busybee-about__cta-button-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .busybee-about__cta-button-wrap--left {
+    justify-content: flex-start;
+  }
+
+  .busybee-about__cta-button-wrap--center {
+    justify-content: center;
+  }
+
+  .busybee-about__cta-button-wrap--right {
+    justify-content: flex-end;
   }
 
   @media screen and (max-width: 749px) {
@@ -475,8 +558,62 @@
       "label": "Closing button link"
     },
     {
+      "type": "select",
+      "id": "closing_button_alignment",
+      "label": "Shop all button alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
       "type": "header",
-      "content": "Colors"
+      "content": "Hero colors"
+    },
+    { "type": "color", "id": "hero_background", "label": "Background", "default": "#FBE6C8" },
+    { "type": "color", "id": "hero_eyebrow_color", "label": "Eyebrow", "default": "#BD7E51" },
+    { "type": "color", "id": "hero_heading_color", "label": "Heading", "default": "#BD7E51" },
+    { "type": "color", "id": "hero_text_color", "label": "Body text", "default": "#000000" },
+    { "type": "color", "id": "hero_button_background", "label": "Button background", "default": "#BD7E51" },
+    { "type": "color", "id": "hero_button_text_color", "label": "Button text", "default": "#FFFFFF" },
+    { "type": "color", "id": "hero_button_border_color", "label": "Button border", "default": "#BD7E51" },
+
+    { "type": "header", "content": "Story colors" },
+    { "type": "color", "id": "story_background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "story_eyebrow_color", "label": "Eyebrow", "default": "#BD7E51" },
+    { "type": "color", "id": "story_heading_color", "label": "Heading", "default": "#BD7E51" },
+    { "type": "color", "id": "story_text_color", "label": "Body text", "default": "#000000" },
+
+    { "type": "header", "content": "Values colors" },
+    { "type": "color", "id": "values_background", "label": "Section background", "default": "#E5AA6D" },
+    { "type": "color", "id": "values_heading_color", "label": "Section heading", "default": "#BD7E51" },
+    { "type": "color", "id": "value_card_background", "label": "Card background", "default": "#FFFFFF" },
+    { "type": "color", "id": "value_card_heading_color", "label": "Card heading", "default": "#BD7E51" },
+    { "type": "color", "id": "value_card_text_color", "label": "Card text", "default": "#000000" },
+    { "type": "color", "id": "value_card_number_color", "label": "Card number", "default": "#BD7E51" },
+
+    { "type": "header", "content": "Mission colors" },
+    { "type": "color", "id": "manifesto_background", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "manifesto_eyebrow_color", "label": "Eyebrow", "default": "#BD7E51" },
+    { "type": "color", "id": "manifesto_heading_color", "label": "Heading", "default": "#BD7E51" },
+    { "type": "color", "id": "manifesto_text_color", "label": "Body text", "default": "#000000" },
+
+    { "type": "header", "content": "Closing colors" },
+    { "type": "color", "id": "closing_background", "label": "Background", "default": "#FBE6C8" },
+    { "type": "color", "id": "closing_heading_color", "label": "Heading", "default": "#BD7E51" },
+    { "type": "color", "id": "closing_text_color", "label": "Body text", "default": "#000000" },
+    { "type": "color", "id": "closing_button_background", "label": "Button background", "default": "#BD7E51" },
+    { "type": "color", "id": "closing_button_text_color", "label": "Button text", "default": "#FFFFFF" },
+    { "type": "color", "id": "closing_button_border_color", "label": "Button border", "default": "#BD7E51" },
+
+    { "type": "header", "content": "Media" },
+    { "type": "color", "id": "media_background", "label": "Image placeholder background", "default": "#FFFFFF" },
+
+    {
+      "type": "header",
+      "content": "Legacy colors"
     },
     {
       "type": "color",
